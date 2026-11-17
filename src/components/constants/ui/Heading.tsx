@@ -30,7 +30,7 @@ const Heading = ({ title, className, as = 'h1' }: Headingrops) => {
       variants={HeadingVariants}
       initial="initial"
       animate="animate"
-      className={twMerge('text-4xl font-bold mb-4 font-dancing-script text-[#d1af89]', className)}
+      className={twMerge('text-4xl md:text-[2.75rem] leading-tight font-semibold mb-5 font-dancing-script text-gold', className)}
     >
         {title}
     </Component>

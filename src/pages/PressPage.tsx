@@ -5,7 +5,8 @@ import { useState, useEffect } from 'react';
 import GlobalApi from '../utils/GlobalApi';
 import type { Article } from '../utils/types';
 import SEO from '../components/SEO';
-import { optimizeImage } from '../utils/imageUrl';
+import MediaCover from '../components/media/MediaCover';
+import { toMediaItems } from '../utils/media';
 
 const PressPage = () => {
   const navigate = useNavigate();
@@ -46,15 +47,7 @@ const PressPage = () => {
               onClick={() => handleArticleClick(article.id)}
               className="bg-white/5 backdrop-blur-sm rounded-lg overflow-hidden hover:bg-white/10 transition-all duration-300 cursor-pointer group border border-white/10"
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={article.image[0]?.url ? optimizeImage(article.image[0].url, 600) : ''}
-                  alt={article.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <MediaCover items={toMediaItems(article.image, article.videos)} alt={article.title} />
               
               <div className="p-6">
                 <div className="flex items-center gap-2 mb-3">

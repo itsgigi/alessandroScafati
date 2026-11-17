@@ -10,8 +10,8 @@ const Block = ({ className, ...rest }: BlockProps) => {
         <motion.div
         variants={{
             initial: {
-            scale: 0.5,
-            y: 50,
+            scale: 0.97,
+            y: 24,
             opacity: 0,
             },
             animate: {
@@ -21,13 +21,11 @@ const Block = ({ className, ...rest }: BlockProps) => {
             },
         }}
         transition={{
-            type: "spring",
-            mass: 3,
-            stiffness: 400,
-            damping: 50,
+            duration: 0.7,
+            ease: [0.16, 1, 0.3, 1],
         }}
         className={twMerge(
-            "col-span-4 rounded-xl border border-gold/30 bg-primary p-6",
+            "col-span-4 rounded-xl border border-gold/20 bg-primary p-6 md:p-8 shadow-[inset_0_1px_0_rgb(227_213_166/0.06)]",
             className
         )}
         {...rest}

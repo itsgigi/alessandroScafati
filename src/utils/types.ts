@@ -37,7 +37,8 @@ export interface Article {
     title: string;
     category: ('cinema' | 'teatro' | 'televisione' | 'evento')[];
     content: string;
-    image: { url: string }[];
+    image: Asset[];
+    videos?: Asset[];
     publisher: string;
     subtitle: string;
     createdAt: Date;
@@ -80,4 +81,28 @@ export interface CurriculumPdf {
     fileName: string;
     mimeType: string;
     size: number;
+}
+
+export interface InstagramPost {
+    instagramUrl: string;
+    displayOrder?: number | null;
+}
+
+export interface Asset {
+    url: string;
+    mimeType?: string;
+}
+
+export interface UpcomingProject {
+    id: string;
+    title: string;
+    subtitle?: string;
+    category: ('cinema' | 'teatro' | 'televisione' | 'evento')[];
+    content?: string;
+    releaseDate?: string | null;
+    releaseLabel?: string | null;
+    externalUrl?: string | null;
+    image: Asset[];
+    videos: Asset[];
+    createdAt: string;
 }

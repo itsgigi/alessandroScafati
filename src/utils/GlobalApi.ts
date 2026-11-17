@@ -9,7 +9,9 @@ import type {
     Experience,
     Showreel,
     EventDto,
-    CurriculumPdfDto
+    CurriculumPdfDto,
+    InstagramPost,
+    UpcomingProject
 } from './types'
 
 const MASTER_URL = import.meta.env.VITE_HYGRAPH_API_URL
@@ -71,6 +73,11 @@ const getArticles = async (): Promise<{ articles: Article[] }> => {
                 content
                 image {
                     url
+                    mimeType
+                }
+                videos {
+                    url
+                    mimeType
                 }
                 publisher
                 subtitle
@@ -94,6 +101,11 @@ const getArticleById = async (id: string): Promise<{ articles: Article[] }> => {
                 content
                 image {
                     url
+                    mimeType
+                }
+                videos {
+                    url
+                    mimeType
                 }
                 publisher
                 subtitle
@@ -269,6 +281,66 @@ const getCurriculumPdf = async (): Promise<{ curriculumPdfs: CurriculumPdfDto[] 
     return result as any
 }
 
+const getInstagramPosts = async (): Promise<{ instagramPosts: InstagramPost[] }> => {
+    const query = gql`
+        query getInstagramPosts {
+            instagramPosts(first: 100) {
+                instagramUrl
+                displayOrder
+            }
+        }
+    `
+
+    const result = await request(MASTER_URL, query)
+    return result as any
+}
+
+const upcomingProjectFields = `
+    id
+    title
+    subtitle
+    category
+    content
+    releaseDate
+    releaseLabel
+    externalUrl
+    createdAt
+    image(first: 50) {
+        url
+        mimeType
+    }
+    videos(first: 50) {
+        url
+        mimeType
+    }
+`
+
+const getUpcomingProjects = async (): Promise<{ upcomingProjects: UpcomingProject[] }> => {
+    const query = gql`
+        query getUpcomingProjects {
+            upcomingProjects(first: 100) {
+                ${upcomingProjectFields}
+            }
+        }
+    `
+
+    const result = await request(MASTER_URL, query)
+    return result as any
+}
+
+const getUpcomingProjectById = async (id: string): Promise<{ upcomingProject: UpcomingProject | null }> => {
+    const query = gql`
+        query getUpcomingProjectById($id: ID!) {
+            upcomingProject(where: { id: $id }) {
+                ${upcomingProjectFields}
+            }
+        }
+    `
+
+    const result = await request(MASTER_URL, query, { id })
+    return result as any
+}
+
 export default {
     getBio,
     getYoutubeVideos,
@@ -281,5 +353,8 @@ export default {
     getCurriculum,
     getExperiences,
     getShowreel,
-    getCurriculumPdf
+    getCurriculumPdf,
+    getInstagramPosts,
+    getUpcomingProjects,
+    getUpcomingProjectById
 }

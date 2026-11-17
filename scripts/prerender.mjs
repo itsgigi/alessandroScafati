@@ -11,7 +11,7 @@ loadEnv()
 
 const HYGRAPH_URL = process.env.VITE_HYGRAPH_API_URL
 
-const STATIC_ROUTES = ['/', '/casting', '/showreel', '/eventi', '/curriculum', '/book', '/press', '/contatti', '/privacy']
+const STATIC_ROUTES = ['/', '/casting', '/showreel', '/eventi', '/curriculum', '/book', '/press', '/coming-soon', '/contatti', '/privacy']
 
 async function getDynamicRoutes() {
   const routes = []
@@ -50,6 +50,22 @@ async function getDynamicRoutes() {
     }
   } catch (err) {
     console.warn('[prerender] failed to fetch article ids:', err.message)
+  }
+
+  try {
+    const upcomingQuery = gql`
+      query getUpcomingProjectIds {
+        upcomingProjects(first: 100) {
+          id
+        }
+      }
+    `
+    const upcomingResult = await request(HYGRAPH_URL, upcomingQuery)
+    for (const project of upcomingResult.upcomingProjects ?? []) {
+      routes.push(`/coming-soon/${project.id}`)
+    }
+  } catch (err) {
+    console.warn('[prerender] failed to fetch upcoming project ids:', err.message)
   }
 
   return routes

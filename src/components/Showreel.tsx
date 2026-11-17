@@ -17,7 +17,7 @@ const ShowreelBox = () => {
   return (
     <Block className='col-span-8 '>
       <Heading title='Showreel' as="h2" />
-      <LiteYoutube url={showreel?.url ?? ''} title="Showreel" className="rounded-xl shadow-lg shadow-[#d1af89]/20 h-[350px]" />
+      <LiteYoutube url={showreel?.url ?? ''} title="Showreel" className="rounded-xl shadow-lg shadow-gold/15 aspect-video h-auto" />
     </Block>
   )
 }

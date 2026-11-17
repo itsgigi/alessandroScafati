@@ -114,7 +114,7 @@
     left: 0;
     right: 0;
     height: 50px;
-    background: linear-gradient(to bottom, #282828, transparent);
+    background: linear-gradient(to bottom, var(--color-primary), transparent);
     pointer-events: none;
     /* Ottimizzazioni per transizioni fluide */
     transition: opacity 0.1s ease-out;
@@ -128,7 +128,7 @@
     left: 0;
     right: 0;
     height: 100px;
-    background: linear-gradient(to top, #282828, transparent);
+    background: linear-gradient(to top, var(--color-primary), transparent);
     pointer-events: none;
     /* Ottimizzazioni per transizioni fluide */
     transition: opacity 0.1s ease-out;

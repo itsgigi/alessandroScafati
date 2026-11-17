@@ -3,10 +3,11 @@ import Bio from '../../components/Bio'
 import Showreel from '../../components/Showreel'
 import MoreContent from '../../components/MoreContent'
 import Events from '../../components/Events'
+import InstagramPosts from '../../components/InstagramPosts'
 
 const AboutSection = () => {
   return (
-    <div className="min-h-screen bg-black px-4 py-12 text-zinc-50">
+    <div className="bg-black px-4 pt-8 pb-20 md:pb-28 text-zinc-50">
       <motion.div
         initial="initial"
         animate="animate"
@@ -19,6 +20,7 @@ const AboutSection = () => {
         <Events />
         <Showreel />
         <MoreContent />
+        <InstagramPosts />
       </motion.div>
     </div>
   )

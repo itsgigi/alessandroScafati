@@ -47,37 +47,42 @@ const Footer = () => {
     }
   ];
 
+  const year = new Date().getFullYear();
+
   return (
-    <div className='flex justify-center items-center text-center text-gold font-lato w-full h-30 bg-black p-4'>
-      <div className='relative bg-primary border border-gold/30 p-4 bottom-0 left-0 right-0 z-10 rounded-lg w-full'>
-        
-        <div className='flex justify-center items-center space-x-6'>
-          {socialLinks.map((social, index) => (
-            <a
-              key={index}
-              href={social.url}
-              className='text-gold hover:text-gold-light transition-colors duration-200'
-              aria-label={social.name}
-              target='_blank'
-              rel='noopener noreferrer'
-            >
-              {social.icon}
-            </a>
+    <footer className='bg-black px-4 pb-6 font-lato text-gold'>
+      <div className='mx-auto max-w-4xl border-t border-gold/15 pt-10 pb-4 flex flex-col items-center gap-6'>
+
+        <ul className='flex justify-center items-center gap-6'>
+          {socialLinks.map((social) => (
+            <li key={social.name}>
+              <a
+                href={social.url}
+                className='block p-1 text-gold/80 hover:text-gold-light transition-colors duration-200 [&_svg]:w-5 [&_svg]:h-5'
+                aria-label={social.name}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
+                {social.icon}
+              </a>
+            </li>
           ))}
+        </ul>
+
+        <div className='flex flex-col md:flex-row items-center gap-2 md:gap-4 text-xs text-zinc-400'>
+          <span>© {year} Alessandro Scafati</span>
+          <span aria-hidden='true' className='hidden md:inline text-gold/30'>·</span>
+          <a href='/privacy' className='hover:text-gold-light transition-colors'>Privacy Policy</a>
+          <span aria-hidden='true' className='hidden md:inline text-gold/30'>·</span>
+          <span>
+            Made with <span className='text-gold' aria-label='amore'>♥</span> by{' '}
+            <a href='https://portfolio-git-main-itsgigis-projects.vercel.app/' className='text-gold/90 hover:text-gold-light hover:underline underline-offset-4' target='_blank' rel='noopener noreferrer'>
+              Luigi Di Loreto
+            </a>
+          </span>
         </div>
-        <p className='text-xs mt-4'>
-            Made with ❤️ by{" "}
-            <a href="https://portfolio-git-main-itsgigis-projects.vercel.app/" className='text-red-300 hover:underline' target='_blank' rel='noopener noreferrer'>
-            Luigi Di Loreto
-            </a>
-        </p>
-        <p className='text-xs mt-2'>
-            <a href="/privacy" className='text-gold hover:text-gold-light hover:underline'>
-              Privacy Policy
-            </a>
-        </p>
       </div>
-    </div>
+    </footer>
   )
 }
 

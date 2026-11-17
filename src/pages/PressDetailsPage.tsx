@@ -6,13 +6,14 @@ import { useEffect, useState } from 'react';
 import type { Article } from '../utils/types';
 import SEO from '../components/SEO';
 import { optimizeImage } from '../utils/imageUrl';
+import MediaCarousel from '../components/media/MediaCarousel';
+import { toMediaItems } from '../utils/media';
 
 const PressDetailsPage = () => {
   const { articleId } = useParams<{ articleId: string }>();
   const navigate = useNavigate();
   const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(true);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   
   useEffect(() => {
     setLoading(true);
@@ -21,7 +22,6 @@ const PressDetailsPage = () => {
       GlobalApi.getArticleById(articleId).then((data) => {
         console.log(data.articles[0]);
           setArticle(data.articles[0]);
-          setCurrentImageIndex(0); // Reset indice quando cambia articolo
           setLoading(false);
       });
     }
@@ -101,75 +101,8 @@ const PressDetailsPage = () => {
           }
         </header>
 
-        {/* Article Image Carousel */}
-        {article.image && article.image.length > 0 && (
-          <div className="mb-12 relative">
-            <div className="relative flex justify-center items-center">
-              {/* Immagine corrente */}
-              <div className="relative w-full rounded-lg overflow-hidden">
-                <img
-                  src={optimizeImage(article.image[currentImageIndex].url, 1200)}
-                  alt={`${article.title} - Immagine ${currentImageIndex + 1}`}
-                  className="w-full h-full object-fill object-top transition-opacity duration-300"
-                  loading="lazy"
-                  decoding="async"
-                />
-                
-                {/* Frecce di navigazione */}
-                {article.image.length > 1 && (
-                  <>
-                    {/* Freccia sinistra */}
-                    <button
-                      onClick={() => setCurrentImageIndex((prev) => 
-                        prev === 0 ? article.image.length - 1 : prev - 1
-                      )}
-                      className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white text-xl font-bold transition-all duration-200 z-10"
-                      aria-label="Immagine precedente"
-                    >
-                      ‹
-                    </button>
-                    
-                    {/* Freccia destra */}
-                    <button
-                      onClick={() => setCurrentImageIndex((prev) => 
-                        (prev + 1) % article.image.length
-                      )}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/50 hover:bg-black/70 rounded-full flex items-center justify-center text-white text-xl font-bold transition-all duration-200 z-10"
-                      aria-label="Immagine successiva"
-                    >
-                      ›
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-            
-            {/* Indicatori (dots) */}
-            {article.image.length > 1 && (
-              <div className="flex justify-center gap-2 mt-4">
-                {article.image.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setCurrentImageIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                      index === currentImageIndex 
-                        ? 'bg-gold w-8' 
-                        : 'bg-gold/40 hover:bg-gold/60'
-                    }`}
-                    aria-label={`Vai all'immagine ${index + 1}`}
-                  />
-                ))}
-              </div>
-            )}
-            
-            {/* Contatore immagini */}
-            {article.image.length > 1 && (
-              <div className="text-center mt-2 text-gold/70 text-sm">
-                {currentImageIndex + 1} / {article.image.length}
-              </div>
-            )}
-          </div>
-        )}
+        {/* Article Media Carousel (foto + video) */}
+        <MediaCarousel items={toMediaItems(article.image, article.videos)} title={article.title} />
 
         { article.content && 
           <Block>
@@ -199,13 +132,13 @@ const PressDetailsPage = () => {
               <footer className="mt-4 pt-4 border-t border-white/20">
                   <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                      <img
-                          src={optimizeImage(article.image[0]?.url || article.image[currentImageIndex]?.url, 100)}
+                      {article.image?.[0]?.url && !article.image[0].mimeType?.startsWith('video/') && <img
+                          src={optimizeImage(article.image[0].url, 100)}
                           alt={article.title}
                           className="w-12 h-12 rounded-full object-cover"
                           loading="lazy"
                           decoding="async"
-                      />
+                      />}
                       <div>
                           <p className="font-medium">{article.author}</p>
                           <p className="text-sm opacity-60">{article.publisher}</p>

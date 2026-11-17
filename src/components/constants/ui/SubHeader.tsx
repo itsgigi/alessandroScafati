@@ -23,7 +23,7 @@ const SubHeader = ({ title, className, onClick, hoverEffect = false }: SubHeader
       variants={SubHeaderVariants}
       initial="initial"
       animate="animate"
-      className={twMerge(`text-lg font-bold font-dancing-script text-[#d1af89] ${hoverEffect ? 'hover:text-gold-light' : ''}`, className)}
+      className={twMerge(`text-lg font-bold font-dancing-script text-gold ${hoverEffect ? 'hover:text-gold-light' : ''}`, className)}
       onClick={onClick}
     >
         {title}

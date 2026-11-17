@@ -3,20 +3,55 @@
 @theme {
   --font-lato: 'Lato', sans-serif;
   --font-dancing-script: 'Dancing Script', cursive;
-  --color-primary: #282828;
+  --color-primary: #1d1b19;
   --color-gold: #d1af89;
   --color-gold-light: #e3d5a6;
-  --color-black: #000;
+  /* Nero caldo al posto del #000 puro: più cinematografico, meno "piatto" */
+  --color-black: #0b0a09;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background-color: #000;
+  background-color: var(--color-black);
   margin: 0;
   padding: 0;
 }
 
-html {
-  background-color: #000;
+::selection {
+  background-color: rgb(209 175 137 / 0.35);
+  color: #fff;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, li, dd {
+  text-wrap: pretty;
+}
+
+/* Focus visibile e coerente con la palette (solo da tastiera) */
+:where(a, button, [role="button"], input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Accessibilità: rispetta la preferenza "riduci movimento" */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom styles for press cards */

@@ -1,10 +1,25 @@
+
+import type { ReactNode } from "react";
 import type { Experience, ExperienceEntry } from "../../utils/types";
-import Heading from "../constants/ui/Heading";
 
 type TimelineProps = {
   title: string;
   entries: Experience['teather'] | Experience['cinema'] | Experience['television'] | Experience['advertise'];
 };
+
+// Evidenzia le parole chiave ("Regia", "Ruolo:", "Produzione") per rendere
+// scansionabili le righe di dettaglio, che dal CMS arrivano come testo unico.
+const KEYWORDS = /(Ruolo:|Regia|Produzione|Prod\.)/;
+const IS_KEYWORD = /^(Ruolo:|Regia|Produzione|Prod\.)$/;
+
+const highlightKeywords = (text: string): ReactNode[] =>
+  text.split(KEYWORDS).map((part, i) =>
+    IS_KEYWORD.test(part) ? (
+      <span key={i} className="text-gold-light/90 font-normal">{part}</span>
+    ) : (
+      part
+    )
+  );
 
 const Timeline = ({ title, entries }: TimelineProps) => {
   const grouped = Array.isArray(entries)
@@ -15,7 +30,7 @@ const Timeline = ({ title, entries }: TimelineProps) => {
         const key = `${startYear}-${endYear ?? ""}`;
 
         if (!acc.has(key)) {
-          const label = endYear && endYear !== startYear ? `${startYear} - ${endYear}` : `${startYear}`;
+          const label = endYear && endYear !== startYear ? `${startYear}–${endYear}` : `${startYear}`;
           acc.set(key, {
             label,
             startYear,
@@ -38,40 +53,58 @@ const Timeline = ({ title, entries }: TimelineProps) => {
     return b.startYear - a.startYear;
   });
 
+  const total = sortedGroups.reduce((sum, g) => sum + g.items.length, 0);
+
   return (
-    <div className="w-full text-center">
-      <Heading title={title} as="h2" />
-      <div className="relative border-l border-white/30">
-        {sortedGroups.length === 0 ? (
-          <div className="text-center py-8">
-            <p className="text-gold/70">Nessuna esperienza disponibile</p>
-          </div>
-        ) : (
-          sortedGroups.map((group) => (
-            <div key={`${group.startYear}-${group.endYear ?? ""}`} className="mb-6">
-              <div className="text-lg font-semibold mb-2 ml-4">
+    <section className="grid md:grid-cols-[13rem_1fr] gap-6 md:gap-12 py-12 md:py-16 border-t border-gold/15 first:border-t-0 text-left font-lato">
+      <header className="md:sticky md:top-10 md:self-start">
+        <h2 className="font-dancing-script font-semibold text-gold text-4xl md:text-[2.75rem] leading-tight">
+          {title}
+        </h2>
+        {total > 0 && (
+          <p className="mt-1 text-xs uppercase tracking-[0.2em] text-zinc-500">
+            {total} {total === 1 ? 'produzione' : 'produzioni'}
+          </p>
+        )}
+      </header>
+
+      {sortedGroups.length === 0 ? (
+        <p className="text-zinc-500 font-light">Nessuna esperienza disponibile</p>
+      ) : (
+        <ol className="relative">
+          {sortedGroups.map((group) => (
+            <li
+              key={`${group.startYear}-${group.endYear ?? ""}`}
+              className="grid grid-cols-[4.5rem_1fr] sm:grid-cols-[6.5rem_1fr] gap-x-4 sm:gap-x-6 pb-8 last:pb-0"
+            >
+              <div className="pt-0.5 text-sm sm:text-base font-semibold tabular-nums text-gold whitespace-nowrap">
                 {group.label}
               </div>
-              <ul className="space-y-2">
+
+              <ul className="relative border-l border-gold/20 pl-5 sm:pl-6 space-y-5">
                 {group.items.map((item: ExperienceEntry, idx: number) => (
-                  <li key={`${group.startYear}-${group.endYear ?? ""}-${idx}`} className="flex items-start gap-3">
-                    <span className="w-2 h-2 mt-2 rounded-full bg-white"></span>
-                    <div className="w-full text-center">
-                      <div className="font-medium">{item.description}</div>
-                      <div className="text-sm opacity-80">
-                        {item.role}
-                      </div>
-                    </div>
+                  <li key={`${group.startYear}-${group.endYear ?? ""}-${idx}`} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[calc(1.25rem+3.5px)] sm:-left-[calc(1.5rem+3.5px)] top-[0.55rem] h-[7px] w-[7px] rounded-full bg-gold ring-4 ring-black"
+                    />
+                    <p className="text-base sm:text-[1.05rem] font-medium text-zinc-100 leading-snug">
+                      {item.description}
+                    </p>
+                    {item.role && (
+                      <p className="mt-1 text-sm font-light leading-relaxed text-zinc-400 max-w-prose">
+                        {highlightKeywords(item.role)}
+                      </p>
+                    )}
                   </li>
                 ))}
               </ul>
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 };
 
 export default Timeline;
-

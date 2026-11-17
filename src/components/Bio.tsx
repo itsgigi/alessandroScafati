@@ -17,7 +17,7 @@ const Bio = () => {
   return (
     <Block className='col-span-8 md:col-span-4'>
         <Heading title='Biografia' as="h2" />
-        <p className={`text-md mt-8 md:mt-0 font-lato font-light text-center ${expanded ? '' : 'line-clamp-5'}`}>
+        <p className={`text-base leading-relaxed text-zinc-300 mt-8 md:mt-0 font-lato font-light text-center ${expanded ? '' : 'line-clamp-5'}`}>
           {bio}
         </p>
         <button
