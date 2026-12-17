@@ -29,6 +29,7 @@ const MultiTimeline = () => {
       <Timeline title="Televisione" entries={experiences.television} />
       <Timeline title="Pubblicità" entries={experiences.advertise} />
       <Timeline title="Videoclip" entries={experiences.videoclip} />
+      <Timeline title="Doppiaggio" entries={experiences.dubbing} />
       <Timeline title="Web" entries={experiences.web} />
     </div>
   );

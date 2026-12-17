@@ -57,6 +57,7 @@ export interface Experience {
     television: ExperienceEntry[];
     advertise: ExperienceEntry[];
     videoclip: ExperienceEntry[];
+    dubbing: ExperienceEntry[];
     web: ExperienceEntry[];
 }
 

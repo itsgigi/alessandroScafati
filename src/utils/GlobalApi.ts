@@ -235,6 +235,12 @@ const getExperiences = async (): Promise<{ experiences: Experience[] }> => {
                     year
                     endYear
                 }
+                dubbing(first: 100) {
+                    description
+                    role
+                    year
+                    endYear
+                }
                 web(first: 100) {
                     description
                     role
